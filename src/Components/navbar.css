@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&display=swap');
+
+.bar{
+    display: flex;
+    flex-direction: row;
+    background-color: white;
+    border-radius: 5px;
+    width: 100%;
+    height: 65px;
+    box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.25),0 10px 24px -4px rgb(0 0 0 / 0.22);
+}
+
+.login-box{
+    display: flex;
+    margin-left:auto;
+    margin-right:42px;
+    height:100%;
+    width:145px;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.login-butt{
+    height: 40px;
+    width:100%;
+    background-color: white;
+    color:#d81b60;
+    font-weight: 800;
+    border-radius: 20px;
+    border: 2px solid #d81b60;
+}
+
+.login-butt:hover{
+    background-color:#d81b60; 
+    color:white;
+    border-color: white;
+    transition: 0.25s;
+    
+}
+
+.logo-box{
+    display: flex;
+    margin-left:20px;
+    height:100%;
+    justify-content: center;
+    align-items: center;
+    width: 270px;                 
+    flex-shrink: 0;               
+    container-type: inline-size;  
+}
+
+.logo{
+    font-family: 'Emilys Candy', 'Curlz MT', cursive;
+    color: #d81b60;
+    font-size: 15cqw;             
+    white-space: nowrap;
+    letter-spacing: 0.05em;       
+    display: inline-block;
+}
+  
