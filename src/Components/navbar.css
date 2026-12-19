@@ -29,6 +29,7 @@
     font-weight: 800;
     border-radius: 20px;
     border: 2px solid #d81b60;
+    cursor: pointer;
 }
 
 .login-butt:hover{
@@ -55,7 +56,11 @@
     color: #d81b60;
     font-size: 15cqw;             
     white-space: nowrap;
-    letter-spacing: 0.05em;       
+    letter-spacing: 0.05em;
     display: inline-block;
+    cursor: pointer;
+}
+.logo:hover{
+    color: rgb(197, 1, 197);
 }
   
