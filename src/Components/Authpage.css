@@ -1,0 +1,151 @@
+.page-box{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-image:
+        linear-gradient(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.25)),
+        url('../assets/silk-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+.homepage-box{
+    display: flex;
+    margin-left:auto;
+    margin-right:42px;
+    height:100%;
+    width:165px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 25px;
+    height:45px;
+
+}
+
+.homepage-butt{
+    height: 100%;
+    width:100%;
+    font-weight:800;
+    border-radius:15px;
+    border: 2px solid #d81b60;
+    background-color: white;
+    box-shadow: 0 5px 10px -1px rgb(0 0 0 / 0.3),0 18px 36px -4px rgb(0 0 0 / 0.28);
+    cursor: pointer;
+    color:#d81b60
+}
+
+.homepage-butt:hover{
+    background-color:#d81b60; 
+    color:white;
+    border-color: white;
+    transition: 0.3s;
+}
+
+.formCard{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: black;
+    width: 1000px;
+    height: 600px;
+    margin: auto;
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.25),0 10px 24px -4px rgb(0 0 0 / 0.22);
+    justify-content: center;
+    border-radius: 40px;
+    
+     
+}
+.TheSecret-box{
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    margin-left: auto;
+    margin-right: auto;
+    height:140px;
+    align-items: center;
+    width:650px;
+    container-type: inline-size;
+}
+
+.TheSecret{
+    font-family: 'Emilys Candy', 'Curlz MT', cursive;
+    color: #d81b60;
+    font-size: 15cqw;             
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    
+}
+
+/* ---------- Login / Sign up form ---------- */
+
+.auth-form{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 400px;
+    margin-top: 20px;
+}
+
+/* sign up: two columns so all the fields fit in the card */
+.auth-form.signup{
+    grid-template-columns: 1fr 1fr;
+    width: 600px;
+}
+
+.full-row{
+    grid-column: 1 / -1;
+}
+
+.auth-input{
+    height: 44px;
+    padding: 0 16px;
+    border: 2px solid #f3c1d3;
+    border-radius: 15px;
+    background-color: rgb(255 255 255 / 0.85);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-input:focus{
+    border-color: #d81b60;
+}
+
+.auth-submit{
+    height: 46px;
+    margin-top: 6px;
+    background-color: #d81b60;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    border: 2px solid #d81b60;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 10px -1px rgb(0 0 0 / 0.3),0 18px 36px -4px rgb(0 0 0 / 0.28);
+    transition: 0.3s;
+}
+
+.auth-submit:hover{
+    background-color: white;
+    color: #d81b60;
+}
+
+.auth-switch{
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+}
+
+.auth-switch span{
+    color: #d81b60;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.auth-switch span:hover{
+    text-decoration: underline;
+}
