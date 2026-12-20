@@ -1,9 +1,9 @@
 name: CI
 
-# Run on every push to main or dev-demo, and on pull requests into main.
+# Run on every push to any branch, and on pull requests into main.
 on:
   push:
-    branches: [main, dev-demo]
+    branches: ['**']
   pull_request:
     branches: [main]
 
