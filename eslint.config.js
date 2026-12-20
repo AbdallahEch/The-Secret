@@ -17,5 +17,9 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // Allow a context file to export its hook next to its Provider component.
+      'react-refresh/only-export-components': ['error', { allowExportNames: ['useAuth'] }],
+    },
   },
 ])

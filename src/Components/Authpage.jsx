@@ -4,6 +4,7 @@ import {useAuth} from "./authcontext";
 import './Authpage.css';
 
 export default function AuthPage() {
+  // eslint-disable-next-line no-unused-vars -- will be used by handleLogIn / handleSingUp
   const {setUser}= useAuth();
   const navigate = useNavigate();
 
