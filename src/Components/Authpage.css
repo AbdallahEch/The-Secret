@@ -80,7 +80,7 @@
     
 }
 
-/* ---------- Login / Sign up form ---------- */
+
 
 .auth-form{
     display: grid;
@@ -90,7 +90,7 @@
     margin-top: 20px;
 }
 
-/* sign up: two columns so all the fields fit in the card */
+
 .auth-form.signup{
     grid-template-columns: 1fr 1fr;
     width: 600px;

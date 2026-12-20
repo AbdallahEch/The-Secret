@@ -72,20 +72,14 @@ export default function AuthPage() {
                 onChange={(e) => setFamilyName(e.target.value)}
                 required
               />
-            </>
-          )}
-
-          <input
-            className='auth-input'
-            type='email'
-            placeholder='Email'
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          {isSignUp && (
-            <>
+              <input
+                className='auth-input'
+                type='text'
+                placeholder='Street Address'
+                value={streetAddress}
+                onChange={(e) => setStreetAddress(e.target.value)}
+                required
+              />
               <input
                 className='auth-input'
                 type='tel'
@@ -94,16 +88,17 @@ export default function AuthPage() {
                 onChange={(e) => setPhoneNumber(e.target.value)}
                 required
               />
-              <input
-                className='auth-input full-row'
-                type='text'
-                placeholder='Street Address'
-                value={streetAddress}
-                onChange={(e) => setStreetAddress(e.target.value)}
-                required
-              />
             </>
           )}
+
+          <input
+            className='auth-input full-row'
+            type='email'
+            placeholder='Email'
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
           <input
             className='auth-input full-row'
