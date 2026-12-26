@@ -49,14 +49,22 @@
 .side-bar-btn{
     display: block;
     width: 100%;
-    padding: 12px 30px;
-    background: none;
-    border: none;
-    text-align: left;
-    font-size: 16px;
+    padding: 12px 20px;
+    margin-top: 20px;
+    text-align: center;
+    white-space: nowrap; /* keeps the words on one line */
+    font-size: 20px;
     cursor: pointer;
+    background-color: white;
+    font-weight: 800;
+    border: none;
+    color: #d81b60;
+    
+
 }
 
 .side-bar-btn:hover{
-    color: #d81b60;
+    background-color: #d81b60;
+    color: white;
+    transition: 0.3s;
 }

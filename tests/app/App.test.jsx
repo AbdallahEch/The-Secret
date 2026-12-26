@@ -18,7 +18,7 @@ describe('App routing', () => {
     renderApp('/');
 
     expect(screen.getByRole('navigation')).toBeInTheDocument();
-    expect(screen.getByText('Home')).toBeInTheDocument();
+    expect(document.querySelector('.menu-btn')).toBeInTheDocument();
   });
 
   it('shows the login page without the navbar at "/login"', () => {
@@ -38,6 +38,6 @@ describe('App routing', () => {
 
     await user.click(screen.getByRole('button', { name: 'Back to Home Page' }));
     expect(screen.getByRole('navigation')).toBeInTheDocument();
-    expect(screen.getByText('Home')).toBeInTheDocument();
+    expect(document.querySelector('.menu-btn')).toBeInTheDocument();
   });
 });
