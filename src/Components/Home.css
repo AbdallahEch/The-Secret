@@ -35,8 +35,8 @@
     padding-top: 65px; /* keeps the buttons below the menu icon */
     background-color: white;
     box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.25),0 10px 24px -4px rgb(0 0 0 / 0.22);
-    transform: translateX(-100%);
-    visibility: hidden;
+    transform: translateX(-100%); /*move it back all its width so it doesnt block interaction*/
+    visibility: hidden; /*hide it*/
     transition: transform 0.3s ease, visibility 0.3s;
 }
 
