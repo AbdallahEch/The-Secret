@@ -16,6 +16,7 @@ export default function AuthPage() {
   const [name, setName] = useState("");
   const [familyName, setFamilyName] = useState("");
   const [streetAddress, setStreetAddress] = useState("");
+  const [city, setCity] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
 
 
@@ -82,6 +83,14 @@ export default function AuthPage() {
               />
               <input
                 className='auth-input'
+                type='text'
+                placeholder='City'
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                required
+              />
+              <input
+                className='auth-input full-row'
                 type='tel'
                 placeholder='Phone Number'
                 value={phoneNumber}
