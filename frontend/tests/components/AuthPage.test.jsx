@@ -5,7 +5,7 @@ import { Routes, Route } from 'react-router-dom';
 import AuthPage from '../../src/Components/Authpage.jsx';
 import { renderWithProviders } from '../utils/renderWithProviders.jsx';
 
-const SIGN_UP_ONLY_FIELDS = ['Name', 'Family Name', 'Phone Number', 'Street Address'];
+const SIGN_UP_ONLY_FIELDS = ['Name', 'Family Name', 'Phone Number', 'Street Address', 'City'];
 
 function renderAuthPage() {
   return renderWithProviders(
@@ -102,6 +102,7 @@ describe('AuthPage', () => {
         Email: 'jane@example.com',
         'Phone Number': '0612345678',
         'Street Address': '1 Main Street',
+        City: 'Paris',
         Password: 'secret123',
       };
 
