@@ -1,12 +1,22 @@
 import { useNavigate } from 'react-router-dom';
 import './navbar.css';
 import { useAuth } from './authcontext';
+import { api } from '../api';
 
 
 function Navbar() {
 
     const { user, setUser } = useAuth();
     const navigate = useNavigate();
+
+    async function handleLogOut() {
+        try {
+            await api('/users/logout', { method: 'POST' });
+            setUser(null);
+        } catch (error) {
+            alert(error.message);
+        }
+    }
 
     return (
         <nav className="navbar">
@@ -16,7 +26,7 @@ function Navbar() {
                 </div>
                 <div className='login-box'>
                     {user ? (
-                        <button className='login-butt' onClick={() => setUser(null)}>
+                        <button className='login-butt' onClick={handleLogOut}>
                             Log out
                         </button>
                     ) : (

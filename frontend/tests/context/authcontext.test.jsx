@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AuthProvider, useAuth } from '../../src/Components/authcontext.jsx';
+import { mockApi } from '../utils/mockApi.js';
 
 // Small component that shows the current user and lets the test change it.
 function UserProbe() {
@@ -24,6 +25,17 @@ describe('AuthProvider / useAuth', () => {
     );
 
     expect(screen.getByText('Logged out')).toBeInTheDocument();
+  });
+
+  it('gets the user back from an active session', async () => {
+    mockApi({ 'GET /api/users/me': [200, { user: { email: 'jane@example.com' } }] });
+    render(
+      <AuthProvider>
+        <UserProbe />
+      </AuthProvider>
+    );
+
+    expect(await screen.findByText('Logged in as jane@example.com')).toBeInTheDocument();
   });
 
   it('updates the user when setUser is called', async () => {

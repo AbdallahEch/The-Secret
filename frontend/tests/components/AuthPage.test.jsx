@@ -3,6 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Routes, Route } from 'react-router-dom';
 import AuthPage from '../../src/Components/Authpage.jsx';
+import { mockApi, sentBody } from '../utils/mockApi.js';
 import { renderWithProviders } from '../utils/renderWithProviders.jsx';
 
 const SIGN_UP_ONLY_FIELDS = ['Name', 'Family Name', 'Phone Number', 'Street Address', 'City'];
@@ -64,7 +65,8 @@ describe('AuthPage', () => {
       expect(screen.getByPlaceholderText('Password')).toBeRequired();
     });
 
-    it('stays on the page when the filled form is submitted', async () => {
+    it('logs in and goes to the home page', async () => {
+      const fetchMock = mockApi({ 'POST /api/users/login': [200, { user: { id: 1 } }] });
       const user = userEvent.setup();
       renderAuthPage();
 
@@ -72,9 +74,27 @@ describe('AuthPage', () => {
       await user.type(screen.getByPlaceholderText('Password'), 'secret123');
       await user.click(screen.getByRole('button', { name: 'Log In' }));
 
-      // handleLogIn is empty for now, so nothing should change and nothing should crash.
-      expect(screen.getByRole('button', { name: 'Log In' })).toBeInTheDocument();
-      expect(screen.getByPlaceholderText('Email')).toHaveValue('test@example.com');
+      expect(await screen.findByText('home page')).toBeInTheDocument();
+      expect(sentBody(fetchMock, '/api/users/login')).toEqual({
+        email: 'test@example.com',
+        password: 'secret123',
+      });
+    });
+
+    it('shows the error and stays on the page when the login is refused', async () => {
+      mockApi({ 'POST /api/users/login': [401, { error: 'Wrong email or password' }] });
+      const user = userEvent.setup();
+      renderAuthPage();
+
+      await user.type(screen.getByPlaceholderText('Email'), 'test@example.com');
+      await user.type(screen.getByPlaceholderText('Password'), 'wrong');
+      await user.click(screen.getByRole('button', { name: 'Log In' }));
+
+      expect(await screen.findByRole('alert')).toHaveTextContent('Wrong email or password');
+      expect(screen.getByRole('button', { name: 'Log In' })).toBeEnabled();
+
+      await switchToSignUp(user);
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
   });
 
@@ -112,6 +132,33 @@ describe('AuthPage', () => {
       for (const [placeholder, value] of Object.entries(values)) {
         expect(screen.getByPlaceholderText(placeholder)).toHaveValue(value);
       }
+    });
+
+    it('sends every field and goes to the home page', async () => {
+      const fetchMock = mockApi({ 'POST /api/users/signup': [201, { user: { id: 1 } }] });
+      const user = userEvent.setup();
+      renderAuthPage();
+      await switchToSignUp(user);
+
+      await user.type(screen.getByPlaceholderText('Name'), 'Jane');
+      await user.type(screen.getByPlaceholderText('Family Name'), 'Doe');
+      await user.type(screen.getByPlaceholderText('Street Address'), '1 Main Street');
+      await user.type(screen.getByPlaceholderText('City'), 'Paris');
+      await user.type(screen.getByPlaceholderText('Phone Number'), '0612345678');
+      await user.type(screen.getByPlaceholderText('Email'), 'jane@example.com');
+      await user.type(screen.getByPlaceholderText('Password'), 'secret123');
+      await user.click(screen.getByRole('button', { name: 'Sign Up' }));
+
+      expect(await screen.findByText('home page')).toBeInTheDocument();
+      expect(sentBody(fetchMock, '/api/users/signup')).toEqual({
+        name: 'Jane',
+        familyName: 'Doe',
+        streetAddress: '1 Main Street',
+        city: 'Paris',
+        phoneNumber: '0612345678',
+        email: 'jane@example.com',
+        password: 'secret123',
+      });
     });
 
     it('requires every sign-up field', async () => {

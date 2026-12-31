@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {useAuth} from "./authcontext";
+import { api } from '../api';
 import './Authpage.css';
 
 export default function AuthPage() {
-  // eslint-disable-next-line no-unused-vars -- will be used by handleLogIn / handleSingUp
   const {setUser}= useAuth();
   const navigate = useNavigate();
 
@@ -19,24 +19,48 @@ export default function AuthPage() {
   const [city, setCity] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
 
+  const [error, setError] = useState("");
+  const [isSending, setIsSending] = useState(false);
+
 
   async function handleLogIn(){
-
+    const data = await api('/users/login', {
+      method: 'POST',
+      body: { email, password },
+    });
+    setUser(data.user);
   }
 
 
   async function handleSingUp(){
-
+    const data = await api('/users/signup', {
+      method: 'POST',
+      body: { name, familyName, streetAddress, city, phoneNumber, email, password },
+    });
+    setUser(data.user);
   }
 
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (isSignUp) {
-      handleSingUp();
-    } else {
-      handleLogIn();
+    setError("");
+    setIsSending(true);
+    try {
+      if (isSignUp) {
+        await handleSingUp();
+      } else {
+        await handleLogIn();
+      }
+      navigate('/');
+    } catch (err) {
+      setError(err.message);
+      setIsSending(false);
     }
+  }
+
+  function switchView() {
+    setIsSignUp(!isSignUp);
+    setError("");
   }
 
 
@@ -118,13 +142,15 @@ export default function AuthPage() {
             required
           />
 
-          <button type='submit' className='auth-submit full-row'>
+          {error && <p className='auth-error full-row' role='alert'>{error}</p>}
+
+          <button type='submit' className='auth-submit full-row' disabled={isSending}>
             {isSignUp ? 'Sign Up' : 'Log In'}
           </button>
 
           <p className='auth-switch full-row'>
             {isSignUp ? 'Already have an account? ' : "Don't have an account? "}
-            <span onClick={() => setIsSignUp(!isSignUp)}>
+            <span onClick={switchView}>
               {isSignUp ? 'Log in' : 'Sign up'}
             </span>
           </p>
